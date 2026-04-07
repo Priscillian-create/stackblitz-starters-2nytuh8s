@@ -1,6 +1,7 @@
 import app from "./app.js";
 import db from "./db/index.js";
 import dotenv from "dotenv";
+import serverless from "serverless-http";
 
 if (process.env.NODE_ENV !== "production") {
   dotenv.config();
@@ -18,4 +19,4 @@ if (process.env.NODE_ENV !== "production") {
   });
 }
 
-export default app;
+export default serverless(app);
